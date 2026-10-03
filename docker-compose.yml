@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  chemprop:
+    build: .
+    container_name: chemprop_project
+    volumes:
+      # Монтирование данных
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./outputs:/app/outputs
+      # Монтирование исходного кода для разработки
+      - .:/app
+    ports:
+      # Jupyter notebook
+      - "8888:8888"
+      # TensorBoard (если понадобится)
+      - "6006:6006"
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    working_dir: /app
+    # Команда по умолчанию
+    command: bash -c "python test_environment.py && bash"
+    
+  # Дополнительный сервис для Jupyter
+  jupyter:
+    build: .
+    container_name: chemprop_jupyter
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./outputs:/app/outputs
+      - .:/app
+    ports:
+      - "8889:8888"
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    working_dir: /app
+    command: jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+

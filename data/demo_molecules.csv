@@ -1,0 +1,6 @@
+smiles,molecular_weight,logp
+CCO,46.07,-0.31
+CCCO,60.1,0.25
+CCCCCO,88.15,1.56
+c1ccccc1,78.11,2.13
+CC(=O)O,60.05,-0.17

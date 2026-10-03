@@ -1,0 +1,11 @@
+smiles,molecular_weight,logp,solubility,toxicity
+CCO,46.07,-0.31,1000.0,0
+CCCO,60.1,0.25,1000.0,0
+CCCCCO,88.15,1.56,25.0,1
+c1ccccc1,78.11,2.13,1.8,1
+CC(=O)O,60.05,-0.17,1000.0,0
+CC(C)O,60.1,0.05,1000.0,0
+CCCCCCCO,130.23,3.0,0.5,1
+c1ccc(cc1)O,94.11,1.46,82.0,1
+CC(C)(C)O,74.12,0.35,1000.0,0
+CCCCCCCCCO,144.25,3.5,0.1,1
